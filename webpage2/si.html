@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SIMPLE INTERST </title>
+
+    <script>
+        function btnfind_onclick(){
+            let p=nump.value;
+                p= parseFloat(p);
+                p=isNaN(p) ? 0 : p;
+
+            let n=numn.value;
+                n=parseFloat(n);
+                n=isNaN(n) ? 0 : n; 
+               
+            let r=numr.value;   
+                r=parseFloat(r);
+                r=isNaN(r) ? 0 : r;
+
+            let si=p * n * r/100;
+            numsi.value=si;
+                
+        }
+    </script>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+            <td> Principal </td>
+            <td><input type="number" id="nump" placeholder="num p"/></td>
+        </tr>
+        <tr>
+            <td> No.of months </td>
+            <td><input type="number" id="numn" placeholder="num n"/></td>
+        </tr>
+        <tr>
+            <td> Rate of Interest </td>
+            <td><input type="number" id="numr" placeholder="num r"/></td>
+        </tr>
+        <tr>
+            <td> Simple Interst </td>
+            <td><input type="text" id="numsi" placeholder="num si" readonly="readonly"/></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="cancel" onclick="location.href='si.html';" /></td>
+            <td><input type="button" value="find" onclick="btnfind_onclick();"/></td>
+        </tr>
+    </table>
+</body>
+</html>

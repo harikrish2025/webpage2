@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> COMPONENT INTERST</title>
+
+    <script>
+        function btnfind_onclick(){
+            var p=nump.value;
+                p= parseFloat(p);
+                p=isNaN(p) ? 0 : p;
+
+            var n=numn.value;
+                n=parseFloat(n);
+                n=isNaN(n) ? 0 : n; 
+               
+            var r=numr.value;   
+                r=parseFloat(r);
+                r=isNaN(r) ? 0 : r;
+
+            var ci=p * n * r/100;
+            numci.value=ci;
+
+
+            for( var m=1; m<n; m++) {
+
+                 var si1,si2,si3;
+
+                si1=p*r/100;
+
+                p1=p+si1;
+                si2=p1*r/100;
+
+                p2=p1+si2;
+                si3=p2*r/100;
+
+                ci=p2+si3;
+                numci.value=ci;
+         
+        }
+    } 
+    </script>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+            <td> Principal </td>
+            <td><input type="number" id="nump" placeholder="num p"/></td>
+        </tr>
+        <tr>
+            <td> No.of months </td>
+            <td><input type="number" id="numn" placeholder="num n"/></td>
+        </tr>
+        <tr>
+            <td> Rate of Interest </td>
+            <td><input type="number" id="numr" placeholder="num r"/></td>
+        </tr>
+        <tr>
+            <td> Compound Interst </td>
+            <td><input type="text" id="numci" placeholder="num ci" readonly="readonly"/></td>
+        </tr>
+        <tr>
+            <td><input type="button" value="cancel" onclick="location.href='ci.html';" /></td>
+            <td><input type="button" value="find" onclick="btnfind_onclick();"/></td>
+        </tr>
+    </table>
+</body>
+</html>

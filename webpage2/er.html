@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Exame Result </title>
+    <script>
+        function btnfind_onclick(){
+            var m1,m2,total,average,result="fail";
+            m1=m2=total=average=result;
+
+            m1=mnum1.value;
+            m2=mnum2.value;
+
+            m1=parseFloat(m1);
+            avg=total/2;
+            result=( m1>34.4 & m2>34.4)?"pass": "fail";
+
+            tbxtotal.value=total;
+            tbxavg.value=avg;
+            tbxres.value=result;
+        }
+    </script>
+</head>
+<body>
+    <table border="1" align="center">
+        <tr>
+            <td> Roll No :</td>
+            <td><input type="number" id="numrn" placeholder="roll number"/></td>
+        </tr>
+        <tr>
+            <td> Student Name :</td>
+            <td><input type="text" id="sntbx" placeholder="name"/></td>
+        </tr>
+        <tr>
+            <td> Mark1 :</td>
+            <td><input type="number" id="mnum1" placeholder="number"/></td>
+        </tr>
+        <tr>
+            <td> Mark2 :</td>
+            <td><input type="number" id="mnum2" placeholder="number"/></td>
+        </tr>
+        <tr>
+            <td> Total :</td>
+            <td><input type="number" id="tnum" placeholder="Total"/></td>
+        </tr>
+        <tr>
+            <td> Average :</td>
+            <td><input type="text" id="avgtbx" readonly="readonly"/></td>
+        </tr>
+        <tr>
+            <td> Result :</td>
+            <td><input type="text" id="restbx" readonly="readonly"/></td>
+        </tr>
+        <tr>
+            <td>
+                <input type="button" value="cancel" onclick="location.href='er.html'"/>
+            </td>
+            <td>
+                <input type="button" value="find" onclick="btnfind_onclick()"/>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

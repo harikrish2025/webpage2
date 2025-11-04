@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> EMPLOYEE SALARY TAX </title>
+    <script>
+        function btnFind_onclik(){
+            var sal=tbxsal.value;
+            
+            sal=parseFloat(sal);
+            sal=isNaN(sal) ? 0: sal;
+            sal=sal < 0 ? 0 : sal;
+
+            var tax10=0, tax20=0, tax30=0, tottax=0, np=0;
+
+            if(sal > 1000000){
+                tax10=25000;
+                tax20=100000;
+                tax30=(sal - 1000000) * 30.0 / 100;
+            }else if(sal > 500000){
+                tax10=25000;
+                tax20=(sal - 500000) * 20.0 / 100;
+                tax30=0;
+            }else if( sal > 25000){
+                tax10=(sal-25000) * 10.0 / 100;
+                tax20=0;
+                tax30=0;
+            }
+            tottax=tax10 + tax20 + tax30 + tax30;
+            np=sal - tottax;
+
+            tbxsal.value=sal.toFixed(2);
+            tbxtax10.value=tax10.toFixed(2);
+            tbxtax20.value=tax20.toFixed(2);
+            tbxtax30.value=tax30.toFixed(2);
+
+            tbxtottax.value=tottax.toFixed(2);
+            tbxnp.value=np.toFixed(2);
+        }
+    </script>
+</head>
+<body>
+    <table border="0" width="100%" align="center">
+        <caption> Empolyee Salary Tax </caption>
+        <tr>
+            <td> ID <td>
+            <input type="text" placeholder="0"/>
+
+        <tr>
+            <td> Name <td>
+            <input type="text" placeholder="unkonown"/>
+
+        <tr>
+            <td> Salary <td>
+            <input type="text" id="tbxsal" placeholder="0.0"/>
+
+        <tr>
+            <td> Tax 10% <td>
+            <input type="text" id="tbxtax10" placeholder="0.0" readonly="readonly"/>
+
+        <tr>
+            <td> Tax 20% <td>
+            <input type="text" id="tbxtax20" placeholder="0.0" readonly="readonly"/>
+
+        <tr>
+            <td> Tax 30% <td>
+            <input type="text" id="tbxtax30" placeholder="0.0" readonly="readonly"/>
+
+        <tr>
+            <td> Total Tax <td>
+            <input type="text" id="tbxtottax" placeholder="0.0" readonly="readonly"/>
+
+        <tr>
+            <td> Net Pay <td>
+            <input type="text" id="tbxnp" placeholder="0.0" readonly="readonly"/>
+
+        <tr>
+            <td>  <input type="button" value="cancel" onclick="location.href='empsaltax.html';"/>
+            <td><input type="button" value="find" onclick="btnFind_onclik();"/>
+
+    </table>
+    
+</body>
+</html>

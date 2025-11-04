@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Employee Salary Allowance</title>
+
+
+    <script>
+        function btnfind_onclick(){
+            var sal,hra,da,pf,gp,np;
+
+            sal=hra=da=pf=gp=np;
+
+            sal=numsal.value;
+            sal=parseFloat(sal);
+
+            hra=sal*15/100;
+            da=sal*20/100;
+            pf=sal*35/100;
+            gp=sal+hra+da;
+            np=gp-fp;
+
+            tbxhra.value=hra;
+            tbxda.value=da;
+            tbxpf.value=pf;
+            tbxgp.value=gp;
+            tbxnp.value=np;
+
+        }
+    </script>
+</head>
+<body>
+    <h1> Employee Salary Allowance </h1>
+    <table border="1" align="center">
+        <tr>
+            <td> Employee Id </td>
+            <td><input type="number" id="einum" placeholder="Employee Id"/></td>
+        </tr>
+        <tr>
+            <td> Employee Name </td>
+            <td><input type="text" id="entbx" placeholder="Employee Name"/></td>
+        </tr>
+        <tr>
+            <td> Salary </td>
+            <td><input type="number" id="salnum" placeholder="Salary"/></td>
+        </tr>
+        <tr>
+            <td> House Rent Allowance </td>
+            <td><input type="text" id="hratbx" placeholder="HRA"/></td>
+        </tr>
+        <tr>
+            <td> Dearness Allowance </td>
+            <td><input type="text" id="datbx" placeholder="DA"/></td>
+        </tr>
+        <tr>
+            <td> Provident Fund </td>
+            <td><input type="text" id="pftbx" placeholder="PF"/></td>
+        </tr>
+        <tr>
+            <td> Gross Pay </td>
+            <td><input type="text" id="gptbx" placeholder="GP"/></td>
+        </tr>
+        <tr>
+            <td> Net Pay </td>
+            <td><input type="text" id="nptbx" placeholder="NP"/></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <input type="button" value="cancel" readonly="readonly" onclick="location.href='esa.html';"/>
+                <input type="button" value="find" readonly="readonly" onclick="btnfind_onclick();"/>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
